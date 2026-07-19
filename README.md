@@ -1,50 +1,27 @@
-# Welcome to your Expo app 👋
+# Learn Languages (Spaced Repetition)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An offline-first language learning app built with Expo + React Native.
 
-## Get started
+## What’s “academically backed” here
 
-1. Install dependencies
+This app schedules reviews using an **SM-2 style spaced repetition algorithm** (the classic SuperMemo algorithm family), which adjusts a card’s interval based on graded recall quality.
 
-   ```bash
-   npm install
-   ```
+- SM-2 description: Wozniak, P. A. (1990). *Optimization of learning* (SuperMemo).
+- Spacing effect / distributed practice: Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). *Distributed practice in verbal recall tasks: A review and quantitative synthesis*. Psychological Bulletin, 132(3), 354–380.
+- Retrieval practice / testing effect: Roediger, H. L., & Karpicke, J. D. (2006). *Test-enhanced learning*. Psychological Science, 17(3), 249–255.
 
-2. Start the app
+## App structure
 
-   ```bash
-   npx expo start
-   ```
+- **Decks**: Create decks and add prompt/answer cards.
+- **Review**: Study due cards and grade your recall (Again/Hard/Good/Easy).
+- **Stats**: Streak + simple counts.
 
-In the output, you'll find options to open the app in a
+## Development
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Node \(React Native/Metro\) may warn if you’re below the required patch version. If you hit startup issues, upgrade Node to **>= 20.19.4**.
 
 ```bash
-npm run reset-project
+npm install
+npm run start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.

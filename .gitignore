@@ -2,6 +2,9 @@
 
 # dependencies
 node_modules/
+.npm-cache/
+.yarn/
+.pnpm-store/
 
 # Expo
 .expo/
@@ -30,14 +33,35 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
-.env*.local
+# -----------------------------------------------------------------------------
+# Secrets / local env — never commit real credentials
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env*.example
+*.local
+.env.local
+.env.*.local
+*.pem
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+*credentials*.json
+*service-account*.json
+secrets/
+.secrets/
 
 # typescript
 *.tsbuildinfo
 
-app-example
-
 # generated native folders
 /ios
 /android
+
+# caches / logs
+*.log
+.cache/
+coverage/

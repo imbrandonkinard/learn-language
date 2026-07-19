@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Nupepa — This Day",
+  "version": "0.1.9",
+  "description": "Scrape nupepa.org once, compile issues, and open in-app issue/article readers.",
+  "permissions": ["storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://www.nupepa.org/*",
+    "http://localhost:8085/*",
+    "http://127.0.0.1:8085/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Nupepa This Day"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.nupepa.org/*"],
+      "js": ["parseDocumentXml.iife.js", "content-nupepa.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost:8085/*", "http://127.0.0.1:8085/*"],
+      "js": ["content-app-bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

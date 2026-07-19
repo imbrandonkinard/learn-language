@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Languages — Saved cards</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="queue-page.css" />
+    <script src="popup-bootstrap.js"></script>
+  </head>
+  <body class="queue-page">
+    <header>
+      <h1>Saved cards</h1>
+      <p class="subtitle">Queue and archive for Duolingo captures</p>
+    </header>
+
+    <nav class="tabs page-tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="queue" role="tab">Queue</button>
+      <button type="button" class="tab" data-tab="archive" role="tab">Archive</button>
+    </nav>
+
+    <section id="panel-queue" class="panel active" role="tabpanel">
+      <p class="persist-hint">
+        Cards stay in the queue until imported or cleared. Failed imports remain in the queue and are
+        also saved to <strong>Archive</strong>.
+      </p>
+
+      <div class="queue-toolbar">
+        <p class="stats">
+          <span id="count">0</span> cards ready
+          <span id="metaUpdated" class="meta-updated"></span>
+        </p>
+        <button id="refresh" type="button" class="secondary">Refresh</button>
+      </div>
+
+      <div id="queue" class="queue queue-full queue-pending" aria-live="off"></div>
+
+      <div class="actions">
+        <button id="sync" type="button" class="primary">Send to app</button>
+        <button id="export" type="button" class="secondary">Export queue JSON</button>
+        <button id="clear" type="button" class="danger">Clear queue</button>
+      </div>
+    </section>
+
+    <section id="panel-archive" class="panel" role="tabpanel" hidden>
+      <p class="persist-hint">
+        Every card you send to the app is archived here with its import result. Restore failed cards
+        back to the queue or export a backup.
+      </p>
+
+      <div class="queue-toolbar">
+        <p class="stats"><span id="archiveCount">0</span> archived cards</p>
+        <button id="refreshArchive" type="button" class="secondary">Refresh</button>
+      </div>
+
+      <div id="archive" class="queue queue-full queue-pending" aria-live="off"></div>
+
+      <div class="actions">
+        <button id="restoreRejected" type="button" class="secondary">Restore all failed to queue</button>
+        <button id="exportArchive" type="button" class="secondary">Export archive JSON</button>
+        <button id="clearArchive" type="button" class="danger">Clear archive</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <footer>
+      <p>Run <code>npm run web</code>, open the Decks tab, then use <strong>Send to app</strong> to import.</p>
+      <p>Sign in to <strong>Cloud sync</strong> in the web app to sync to iOS.</p>
+    </footer>
+
+    <script src="mcq-helpers.js"></script>
+    <script src="match-pairs-helpers.js"></script>
+    <script src="fill-in-helpers.js"></script>
+    <script src="translate-input-helpers.js"></script>
+    <script src="queue-shared.js"></script>
+    <script src="queue-page.js"></script>
+  </body>
+</html>

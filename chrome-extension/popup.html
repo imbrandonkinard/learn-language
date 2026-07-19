@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn Languages</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script src="popup-bootstrap.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Learn Languages</h1>
+      <p class="subtitle">Capture cards from any source</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="queue" role="tab">Queue</button>
+      <button type="button" class="tab" data-tab="archive" role="tab">Archive</button>
+      <button type="button" class="tab" data-tab="add" role="tab">Add card</button>
+    </nav>
+
+    <section id="panel-queue" class="panel active" role="tabpanel">
+      <p class="stats"><span id="count">0</span> cards ready</p>
+      <p class="hint queue-persist">Saved in your browser until you send or clear. Reloading the extension keeps them.</p>
+      <div id="queue" class="queue queue-pending" aria-live="off"></div>
+      <div class="actions">
+        <button id="sync" type="button" class="primary">Send to app</button>
+        <button id="openQueue" type="button" class="secondary">Open full queue</button>
+        <button id="capture" type="button">Capture Duolingo tab</button>
+        <button id="clear" type="button" class="danger">Clear queue</button>
+      </div>
+    </section>
+
+    <section id="panel-archive" class="panel" role="tabpanel" hidden>
+      <p class="stats"><span id="archiveCount">0</span> archived cards</p>
+      <p class="hint queue-persist">Every card sent to the app is saved here — including ones that failed to import. Restore any card back to the queue.</p>
+      <div id="archive" class="queue queue-pending" aria-live="off"></div>
+      <div class="actions">
+        <button id="openQueueArchive" type="button" class="secondary">Open full archive</button>
+        <button id="restoreRejected" type="button" class="secondary">Restore failed to queue</button>
+        <button id="exportArchive" type="button" class="secondary">Export JSON</button>
+      </div>
+    </section>
+
+    <section id="panel-add" class="panel" role="tabpanel" hidden>
+      <form id="addForm" class="form">
+        <label for="source">Source</label>
+        <select id="source" name="source"></select>
+        <p id="sourceHint" class="hint"></p>
+
+        <label for="questionType">Question type</label>
+        <select id="questionType" name="questionType">
+          <option value="flashcard">Flashcard</option>
+          <option value="mcq_text">4 text choices (Kipaepae)</option>
+          <option value="mcq_image">4 picture choices</option>
+        </select>
+
+        <label for="deckOverride">Deck name (optional)</label>
+        <input id="deckOverride" type="text" placeholder="Auto from source…" />
+
+        <p class="hint section-label">Study filters (optional)</p>
+        <label for="studyLanguage">Language code</label>
+        <input id="studyLanguage" type="text" placeholder="e.g. es, haw" />
+
+        <label for="studyLesson">Lesson / unit</label>
+        <input id="studyLesson" type="text" placeholder="e.g. Food 1, Wehewehe" />
+
+        <label for="studyActivity">Activity</label>
+        <input id="studyActivity" type="text" placeholder="e.g. translate, clip, entry" />
+
+        <label for="studyWords">Challenge word(s)</label>
+        <input id="studyWords" type="text" placeholder="Comma-separated target-language words" />
+
+        <label for="front">Prompt / front</label>
+        <textarea id="front" rows="2" placeholder="Target language word or phrase"></textarea>
+
+        <label for="back">Answer / back</label>
+        <textarea id="back" rows="2" placeholder="Translation or definition"></textarea>
+
+        <label for="notes">Notes</label>
+        <textarea id="notes" rows="2" placeholder="Lesson, article URL, dictionary link…"></textarea>
+
+        <div id="mcqTextPanel" class="mcq-panel" hidden>
+          <p class="hint">Four options — mark the correct one.</p>
+          <div id="mcqTextOptions"></div>
+        </div>
+
+        <div id="mcqImagePanel" class="mcq-panel" hidden>
+          <p class="hint">Image URLs (fetched when syncing).</p>
+          <div id="mcqImageOptions"></div>
+        </div>
+
+        <div class="row">
+          <button type="button" id="fillPage" class="secondary">Parse this page</button>
+          <button type="button" id="selFront" class="secondary">Selection → front</button>
+          <button type="button" id="selBack" class="secondary">Selection → back</button>
+        </div>
+
+        <button type="submit" class="primary">Add to queue</button>
+      </form>
+    </section>
+
+    <section class="settings">
+      <label for="appUrl">App URL</label>
+      <input id="appUrl" type="url" placeholder="http://localhost:8085/decks" />
+      <button id="saveSettings" type="button">Save URL</button>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <footer>
+      <p>Run <code>npm run web</code>, then sync with the Decks tab open.</p>
+    </footer>
+
+    <script src="mcq-helpers.js"></script>
+    <script src="match-pairs-helpers.js"></script>
+    <script src="fill-in-helpers.js"></script>
+    <script src="translate-input-helpers.js"></script>
+    <script src="queue-shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

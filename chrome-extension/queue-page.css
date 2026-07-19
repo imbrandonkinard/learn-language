@@ -1,0 +1,103 @@
+body.queue-page {
+  width: auto;
+  max-width: 720px;
+  max-height: none;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+body.queue-page .queue.queue-full {
+  max-height: none;
+}
+
+body.queue-page .persist-hint {
+  margin: 12px 16px 0;
+  padding: 10px 12px;
+  background: #e8f4fc;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #1a4a6e;
+}
+
+body.queue-page .queue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+  align-items: center;
+}
+
+body.queue-page .queue-toolbar .stats {
+  flex: 1;
+  margin: 0;
+  min-width: 180px;
+}
+
+body.queue-page .actions {
+  padding: 0 16px 16px;
+}
+
+body.queue-page .page-tabs {
+  margin: 0 16px;
+}
+
+body.queue-page .match-pairs-columns {
+  display: flex;
+  gap: 10px;
+}
+
+body.queue-page .match-pairs-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.queue-page .match-pairs-token {
+  width: 100%;
+  border: 2px solid rgba(127, 127, 127, 0.35);
+  background: rgba(127, 127, 127, 0.08);
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+body.queue-page .match-pairs-num {
+  min-width: 22px;
+  height: 22px;
+  line-height: 22px;
+  border-radius: 999px;
+  background: #2e78b7;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+body.queue-page .match-pairs-token.matched .match-pairs-num {
+  background: #2f9e44;
+}
+
+body.queue-page .match-pairs-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+body.queue-page .word-bank-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+body.queue-page .match-pairs-list li {
+  margin: 2px 0;
+}
+
+body.queue-page .captured-at {
+  opacity: 0.85;
+}

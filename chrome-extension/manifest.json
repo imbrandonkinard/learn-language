@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Learn Languages — Card Capture",
+  "version": "1.6.80",
+  "description": "Capture cards from Duolingo, Wehewehe, newspaper clips, and more into your Learn Languages app.",
+  "permissions": ["storage", "tabs", "scripting", "activeTab"],
+  "host_permissions": [
+    "https://www.duolingo.com/*",
+    "https://duolingo.com/*",
+    "https://*.cloudfront.net/*",
+    "https://wehewehe.org/*",
+    "http://localhost:8085/*",
+    "http://127.0.0.1:8085/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Learn Languages",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.duolingo.com/*", "https://duolingo.com/*"],
+      "js": ["extension-runtime.js", "sources.js", "studyMeta.js", "mcq-helpers.js", "match-pairs-helpers.js", "fill-in-helpers.js", "translate-input-helpers.js", "content-duolingo.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://wehewehe.org/*", "http://*/*", "https://*/*"],
+      "js": ["sources.js", "studyMeta.js", "content-capture.js"],
+      "run_at": "document_idle",
+      "exclude_matches": [
+        "https://www.duolingo.com/*",
+        "https://duolingo.com/*",
+        "http://localhost:8085/*",
+        "http://127.0.0.1:8085/*"
+      ]
+    },
+    {
+      "matches": ["http://localhost:8085/*", "http://127.0.0.1:8085/*"],
+      "js": ["content-app.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

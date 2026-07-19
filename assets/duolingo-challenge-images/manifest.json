@@ -1,0 +1,20 @@
+{
+  "description": "Bundled Duolingo challenge images. Replace files here to override CDN art in review. Run: node scripts/download-duolingo-challenge-images.mjs",
+  "images": {
+    "80a169600a14918bad9d6c451596c6d7": {
+      "sourceUrl": "https://d2pur3iezf4d1j.cloudfront.net/images/80a169600a14918bad9d6c451596c6d7",
+      "file": "80a169600a14918bad9d6c451596c6d7.webp",
+      "label": "ka laiki"
+    },
+    "de02fd713fd853ae8d93badb1009cf04": {
+      "sourceUrl": "https://d2pur3iezf4d1j.cloudfront.net/images/de02fd713fd853ae8d93badb1009cf04",
+      "file": "de02fd713fd853ae8d93badb1009cf04.webp",
+      "label": "ke kāne"
+    },
+    "7477202bced530d1f7c6e98e475624d1": {
+      "sourceUrl": "https://d2pur3iezf4d1j.cloudfront.net/images/7477202bced530d1f7c6e98e475624d1",
+      "file": "7477202bced530d1f7c6e98e475624d1.webp",
+      "label": "ka poi"
+    }
+  }
+}

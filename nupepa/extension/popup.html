@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nupepa This Day</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 12px;
+        width: 280px;
+        color: #1a1a1a;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      p {
+        font-size: 12px;
+        line-height: 1.4;
+        margin: 0 0 8px;
+        color: #444;
+      }
+      button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 6px;
+        cursor: pointer;
+      }
+      #status {
+        font-size: 11px;
+        margin-top: 8px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Nupepa — This Day</h1>
+    <p>
+      Scrapes nupepa.org for newspaper issues matching today’s month and day. Open the Learn
+      Languages <strong>Nupepa</strong> tab to view results, or fetch from here.
+    </p>
+    <button id="fetch">Fetch today’s issues</button>
+    <button id="fetchAll">Fetch all (once)</button>
+    <button id="open">Open browse-by-date</button>
+    <div id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
